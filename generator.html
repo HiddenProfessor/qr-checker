@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Make a Precautionary QR</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="icon" href="./assets/shield.svg" />
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script defer src="./generator.js"></script>
+  <script defer src="./assets/menu.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html">
+        <img src="./assets/shield.svg" alt="Shield icon" width="28" height="28" />
+        <span>Think Before You Scan</span>
+      </a>
+      <button id="menu-btn" class="menu-btn" aria-label="Open menu">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <nav class="nav">
+        <a href="./index.html">Home</a>
+        <a class="active" href="./generator.html">Make a QR-code</a>
+        <a href="./threats.html">Threats</a>
+        <a href="./about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card stretch">
+      <h1>Create a Safety QR Code</h1>
+      <p class="muted">Generate a QR code that directs to our safety verification page first, then forwards to your intended destination. Ideal for educational materials, posters, presentations, and security awareness campaigns.</p>
+
+      <form id="form" class="form">
+        <label for="target">Destination link (optional)</label>
+        <input id="target" name="target" type="url" placeholder="https://example.com" inputmode="url" />
+
+        <div class="help small muted">
+          If empty, the QR just opens the safety page. If filled, it opens the safety page with your link preloaded for checking.
+        </div>
+
+        <div class="row">
+          <button class="btn primary" type="submit">Generate QR</button>
+          <button class="btn" type="button" id="download">Download PNG</button>
+        </div>
+      </form>
+
+      <div class="qr-wrap" id="qr-wrap">
+        <div id="qr"></div>
+        <div class="mono small" id="qr-link"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Deployment Tips</h2>
+      <ul class="bullets">
+        <li><strong>Hosting Required:</strong> Deploy to a web host like GitHub Pages, Netlify, or Vercel for QR codes to function properly.</li>
+        <li><strong>Custom URLs:</strong> Once deployed, your QR codes will automatically use your custom domain.</li>
+        <li><strong>Privacy Protected:</strong> This tool does not collect, store, or transmit any user data.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container small muted">
+      <p>Educational security tool — No tracking or data collection. Always verify links independently for your safety.</p>
+    </div>
+  </footer>
+</body>
+</html>

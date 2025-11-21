@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>QR Code Threats & Attack Techniques</title>
+  <meta name="description" content="Deep dive into QR code attack techniques, including homoglyphs, phishing, malware delivery, and social engineering tactics used by threat actors." />
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="icon" href="./assets/shield.svg" />
+  <script defer src="./assets/menu.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html">
+        <img src="./assets/shield.svg" alt="Shield icon" width="28" height="28" />
+        <span>Think Before You Scan</span>
+      </a>
+      <button id="menu-btn" class="menu-btn" aria-label="Open menu">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <nav class="nav">
+        <a href="./index.html">Home</a>
+        <a href="./generator.html">Make a QR-code</a>
+        <a class="active" href="./threats.html">Threats</a>
+        <a href="./about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h1>QR Code Attack Techniques</h1>
+      <p class="subtitle">Understanding how threat actors exploit QR codes to steal credentials, spread malware, and compromise security.</p>
+      <p><strong>Please note that the attacks brought up on this page are only a few examples of the many tactics used by cybercriminals worldwide.</strong></p>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="grid">
+      <section class="card stretch">
+        <h2>Homoglyph Attacks: The Art of Visual Deception</h2>
+        <p>Homoglyphs are characters from different writing systems that appear identical or nearly identical to the human eye but are treated as different by computers. Attackers exploit this to create domain names that look legitimate but lead to malicious sites.</p>
+        
+        <h3>How It Works</h3>
+        <ul class="bullets">
+          <li><strong>Cyrillic Substitution:</strong> Using Cyrillic 'а' (U+0430) instead of Latin 'a' (U+0061) to create domains like "pаypal.com" (note the Cyrillic 'а').</li>
+          <li><strong>Greek Letters:</strong> Replacing 'o' with Greek omicron (ο) or 'p' with Greek rho (ρ) to mimic legitimate domains.</li>
+          <li><strong>Unicode Variants:</strong> Exploiting the vast Unicode character set to find visually similar characters from various alphabets and symbols.</li>
+          <li><strong>Punycode Encoding:</strong> Browsers convert internationalized domain names (IDN) to ASCII using punycode, often hiding the deception from users.</li>
+        </ul>
+
+        <h3>Real-World Examples</h3>
+        <ul class="bullets">
+          <li><strong>apple.com vs аpple.com:</strong> The second uses a Cyrillic 'а' and would display as "xn--pple-43d.com" in punycode.</li>
+          <li><strong>google.com vs gооgle.com:</strong> Using Cyrillic 'о' characters makes detection nearly impossible without careful inspection.</li>
+          <li><strong>Mixed Scripts:</strong> Combining Latin, Cyrillic, and Greek characters in a single domain to bypass simple detection filters.</li>
+        </ul>
+
+        <h3>Why QR Codes Amplify This Threat</h3>
+        <p>QR codes hide the full URL until after scanning, giving users no opportunity to inspect for homoglyphs visually. Most phone cameras don't highlight suspicious Unicode characters, and preview notifications show the deceptive domain in its rendered form, not its punycode representation.</p>
+      </section>
+
+      <section class="card stretch">
+        <h2>Phishing & Credential Harvesting</h2>
+        <p>Attackers create convincing fake login pages that mimic legitimate services to steal usernames, passwords, and other sensitive information.</p>
+
+        <h3>Common Tactics</h3>
+        <ul class="bullets">
+          <li><strong>Branded Templates:</strong> Pixel-perfect copies of login pages from banks, email providers, and social media platforms.</li>
+          <li><strong>SSL Certificates:</strong> Free certificates from Let's Encrypt make fake sites display the padlock icon, creating false trust.</li>
+          <li><strong>Typosquatting:</strong> Registering domains with common typos (gmai1.com, faceboook.com) to catch inattentive users.</li>
+          <li><strong>Subdomain Tricks:</strong> Using legitimate brand names in subdomains (paypal.secure-login-verify.com) to appear trustworthy.</li>
+          <li><strong>Open Redirects:</strong> Exploiting legitimate sites with redirect vulnerabilities to launder the initial URL through a trusted domain.</li>
+        </ul>
+
+        <h3>Advanced Social Engineering</h3>
+        <ul class="bullets">
+          <li><strong>Urgency & Fear:</strong> Messages claiming "Your account will be suspended" or "Unauthorized login detected" to pressure immediate action.</li>
+          <li><strong>Authority Impersonation:</strong> Posing as IT support, security teams, or executives requesting credential verification.</li>
+          <li><strong>Context-Aware Attacks:</strong> Targeting users during tax season with fake IRS portals (USA), skatteverket (SWE) or during holidays with fake shipping notifications.</li>
+          <li><strong>Multi-Factor Bypass:</strong> Real-time phishing kits that intercept and replay 2FA codes to the legitimate service within seconds.</li>
+        </ul>
+      </section>
+
+      <section class="card stretch">
+        <h2>Malware Delivery & Drive-By Downloads</h2>
+        <p>QR codes can direct users to sites that automatically download malicious software or trick them into installing malware disguised as legitimate apps.</p>
+
+        <h3>Delivery Methods</h3>
+        <ul class="bullets">
+          <li><strong>Fake App Stores:</strong> QR codes pointing to third-party app stores hosting trojanized versions of popular apps.</li>
+          <li><strong>APK/IPA Files:</strong> Direct downloads of Android or iOS app packages bypassing official store security checks.</li>
+          <li><strong>Browser Exploits:</strong> Targeting unpatched vulnerabilities in mobile browsers to achieve remote code execution.</li>
+          <li><strong>Social Engineering Downloads:</strong> Fake software updates, PDF viewers, or video codecs that are actually malware.</li>
+          <li><strong>Malvertising:</strong> Malicious ads served through legitimate ad networks, triggered when scanning QR codes on compromised sites.</li>
+        </ul>
+
+        <h3>Payload Types</h3>
+        <ul class="bullets">
+          <li><strong>Banking Trojans:</strong> Mobile malware that overlays fake login screens on banking apps to steal credentials.</li>
+          <li><strong>Spyware:</strong> Apps that harvest contacts, messages, location data, and call logs without user knowledge.</li>
+          <li><strong>Ransomware:</strong> Mobile ransomware that encrypts device storage and demands cryptocurrency payment.</li>
+          <li><strong>Cryptominers:</strong> Background processes that use device CPU/GPU to mine cryptocurrency, draining battery and degrading performance. (Mostly targeting Android devices)</li>
+          <li><strong>Botnet Clients:</strong> Turning mobile devices into bot nodes for DDoS attacks or spam distribution.</li>
+        </ul>
+      </section>
+
+      <section class="card stretch">
+        <h2>URL Shortener Exploits</h2>
+        <p>URL shorteners mask the true destination, making them perfect for hiding malicious links. Attackers exploit both the shortening services and user trust in familiar domains.</p>
+
+        <h3>Attack Vectors</h3>
+        <ul class="bullets">
+          <li><strong>Link Hijacking:</strong> Compromising shortener accounts to redirect existing, trusted links to malicious sites.</li>
+          <li><strong>Preview Poisoning:</strong> Manipulating Open Graph metadata to display fake previews that don't match the actual destination.</li>
+          <li><strong>Time-Based Attacks:</strong> Links that initially redirect to legitimate content but switch to malicious sites after gaining trust or passing security scans.</li>
+          <li><strong>Geographic Targeting:</strong> Redirecting users differently based on IP address—legitimate content for security researchers, malware for targets.</li>
+          <li><strong>Custom Shorteners:</strong> Creating fake URL shortener services that look legitimate but always redirect to attacker-controlled infrastructure.</li>
+        </ul>
+      </section>
+<section class="card stretch">
+        <h2>Poisoned Waterhole Attacks</h2>
+        <p>Attackers compromise legitimate websites frequently visited by target audiences and inject malicious QR codes or links, turning trusted sources into delivery mechanisms.</p>
+
+        <h3>Attack Stages</h3>
+        <ul class="bullets">
+          <li><strong>Initial Compromise:</strong> Exploiting vulnerabilities in website CMS, plugins, or supply chain dependencies to gain access.</li>
+          <li><strong>Code Injection:</strong> Adding malicious scripts or replacing legitimate QR codes with poisoned versions without detection.</li>
+          <li><strong>Targeted Delivery:</strong> Serving malicious content only to specific user agents, geographic locations, or during certain time windows.</li>
+          <li><strong>Evasion Techniques:</strong> Using obfuscation, polymorphic code, and anti-analysis tricks to avoid detection by security tools.</li>
+        </ul>
+
+        <h3>Real-World Scenarios</h3>
+        <ul class="bullets">
+          <li><strong>Restaurant Menus:</strong> Replacing QR codes on compromised restaurant websites with codes leading to payment skimmers.</li>
+          <li><strong>Parking Systems:</strong> Injecting malicious QR codes into parking payment portals to harvest credit card information.</li>
+          <li><strong>Corporate Intranets:</strong> Targeting internal company portals to deliver malware specifically to employee devices.</li>
+          <li><strong>Event Registration:</strong> Compromising event websites to replace legitimate registration QR codes with phishing links.</li>
+        </ul>
+      </section>
+
+      <section class="card stretch" id="prevention">
+        <h2>Prevention Strategies</h2>
+        <p>Protecting yourself requires a combination of technical controls, behavioral awareness, and organizational policies.</p>
+
+        <h3>Personal Best Practices</h3>
+        <ul class="bullets">
+          <li><strong>Preview Before Proceeding:</strong> Always check the full URL shown by your device before opening it in a browser.</li>
+          <li><strong>Verify Domain Legitimacy:</strong> Manually type known URLs for sensitive operations like banking or shopping instead of scanning codes.</li>
+          <li><strong>Use Security Tools:</strong> Install mobile security apps that scan URLs and warn about known malicious sites.</li>
+          <li><strong>Check for HTTPS:</strong> Ensure the site uses HTTPS, but remember that HTTPS alone doesn't guarantee legitimacy.</li>
+          <li><strong>Be Skeptical:</strong> If a QR code appears in an unexpected location (sticker over existing code, random public place), don't scan it.</li>
+        </ul>
+
+        <h3>Organizational Controls</h3>
+        <ul class="bullets">
+          <li><strong>QR Code Policy:</strong> Establish clear guidelines for where official QR codes will appear and how employees should verify them.</li>
+          <li><strong>Security Awareness Training:</strong> Regularly educate employees about QR code threats and social engineering tactics.</li>
+          <li><strong>Mobile Device Management:</strong> Implement MDM solutions that restrict app installations and monitor for malicious activity.</li>
+          <li><strong>Network Security:</strong> Deploy DNS filtering, web proxies, and threat intelligence feeds to block access to known malicious sites.</li>
+          <li><strong>Incident Response Plan:</strong> Have procedures for reporting suspicious QR codes and responding to potential compromises.</li>
+        </ul>
+      </section>
+
+      <section class="card stretch" id="detection">
+        <h2>Detection & Response</h2>
+        <p>Identifying QR code attacks early can prevent significant damage. Here's what to look for and how to respond.</p>
+
+        <h3>Warning Signs</h3>
+        <ul class="bullets">
+          <li><strong>Suspicious Placement:</strong> QR codes on stickers, overlays, or in unusual public locations.</li>
+          <li><strong>Generic Branding:</strong> Professional-looking codes without specific company logos or context.</li>
+          <li><strong>Urgency Messaging:</strong> Text demanding immediate action or threatening consequences.</li>
+          <li><strong>Unexpected Redirects:</strong> Being taken to a different domain than expected based on context.</li>
+          <li><strong>Login Prompts:</strong> Being asked to log in when you shouldn't need to authenticate.</li>
+          <li><strong>Download Requests:</strong> Any prompt to install apps or download files from a QR code scan.</li>
+        </ul>
+
+        <h3>If You've Been Compromised</h3>
+        <ul class="bullets">
+          <li><strong>Immediate Action:</strong> Disconnect from network, change passwords from a different device, enable 2FA if not already active.</li>
+          <li><strong>Scan for Malware:</strong> Run a full security scan with updated antivirus software.</li>
+          <li><strong>Monitor Accounts:</strong> Watch for unauthorized transactions, login attempts, or data breaches.</li>
+          <li><strong>Report the Incident:</strong> Notify relevant parties (IT security, financial institutions, affected services).</li>
+          <li><strong>Document Everything:</strong> Take screenshots, note URLs, and preserve evidence for investigation.</li>
+        </ul>
+      </section>
+    </div>
+
+    <section class="card callout">
+      <div>
+        <h2>Stay Vigilant</h2>
+        <p>QR code security is an ongoing challenge. Threat actors constantly evolve their tactics, so continuous education and awareness are your best defense. Use our QR verification tool to check links before proceeding.</p>
+      </div>
+      <a class="btn primary" href="./index.html">Verify a QR Link</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container small muted">
+      <p>Educational security tool — No tracking or data collection. Always verify links independently for your safety.</p>
+    </div>
+  </footer>
+</body>
+</html>
