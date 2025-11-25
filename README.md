@@ -144,6 +144,7 @@ The QR generator feature is particularly useful for demonstrations - create QR c
 
 Contributions are welcome! Areas for improvement:
 
+- The Reputation checker doesn't actually work quite yet... I will fix this when I have time.
 - Additional threat detection patterns
 - Translation/internationalization
 - Enhanced UI/UX
