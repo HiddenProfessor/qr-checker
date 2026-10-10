@@ -2,6 +2,8 @@
 
 A security awareness tool for verifying QR code links before opening them. This educational project helps users identify phishing attempts, malware delivery, some social engineering attacks, and other threats hidden behind QR codes.
 
+Currently accessible at <a>https://qr-check.hiddenprofessor.com</a> 
+
 ## Purpose
 
 QR codes have become very popular and can now be found almost everywhere, but their convenience comes with security risks. Unlike traditional URLs, QR codes hide their destination until after scanning, making them perfect attack vectors for phishing, credential theft, and malware distribution.
